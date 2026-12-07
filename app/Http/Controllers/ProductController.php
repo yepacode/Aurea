@@ -207,12 +207,31 @@ class ProductController extends Controller
         ]);
     }
 
-    public function show(string $slug): View
+    public function show(string $slug): View|\Illuminate\Http\RedirectResponse
     {
         $product = Product::active()
             ->where('slug', $slug)
             ->with(['variants', 'category', 'brand', 'approvedReviews'])
-            ->firstOrFail();
+            ->first();
+
+        // Recuperación de URLs legacy/renombradas (evita 404 y conserva tráfico/SEO):
+        // muchas fichas importadas llevaban el código en el nombre (p. ej.
+        // "cortaunas-1302"). Si esa ficha ya no existe pero hay una ficha ACTIVA
+        // equivalente (mismo slug base sin el sufijo numérico), se redirige 301.
+        if (! $product) {
+            $base = preg_replace('/-\d+$/', '', $slug);
+            if ($base !== '' && $base !== $slug) {
+                $match = Product::active()
+                    ->where(fn ($q) => $q->where('slug', $base)->orWhere('slug', 'like', $base.'-%'))
+                    ->orderByDesc('is_featured')
+                    ->orderByDesc('updated_at')
+                    ->first();
+                if ($match) {
+                    return redirect()->route('products.show', $match->slug, 301);
+                }
+            }
+            abort(404);
+        }
 
         $activeVariants = $product->variants->where('is_active', true);
 
