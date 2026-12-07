@@ -2259,10 +2259,10 @@
         <div class="ba-star">
             <div class="ba-star__visual" data-anim="fade-right">
                 @if(!empty($starProduct->images))
-                <img src="{{ asset('storage/'.$starProduct->images[0]) }}" alt="{{ $starProduct->name }}">
+                <img src="{{ asset('storage/'.$starProduct->images[0]) }}" alt="{{ $starProduct->name }}" loading="lazy" decoding="async">
                 @else
                 <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
-                    <img src="{{ asset('img/brand/logo-transparent.png') }}" alt="Belleza Áurea" style="width:55%;opacity:.85;">
+                    <img src="{{ asset('img/brand/logo-transparent.png') }}" alt="Belleza Áurea" style="width:55%;opacity:.85;" loading="lazy" decoding="async">
                 </div>
                 @endif
             </div>

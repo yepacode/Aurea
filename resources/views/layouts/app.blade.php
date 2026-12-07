@@ -81,10 +81,14 @@
     <link rel="apple-touch-icon" href="{{ asset('img/brand/favicon-192.png') }}">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
 
-    {{-- Google Fonts: Playfair Display + Montserrat (Belleza Áurea) --}}
+    {{-- Google Fonts: Playfair Display + Montserrat (Belleza Áurea)
+         Carga NO bloqueante (media=print + onload) para no frenar el render.
+         display=swap ya evita texto invisible; <noscript> cubre sin-JS. --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    @php($__fontsHref = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap')
+    <link rel="stylesheet" href="{{ $__fontsHref }}" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="{{ $__fontsHref }}"></noscript>
 
     {{-- Vite Assets --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
